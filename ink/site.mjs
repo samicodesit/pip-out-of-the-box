@@ -11,7 +11,7 @@ function replaceOnce(text,marker,content){
 // A loopback-only preview must never end up in the Pages directory.
 const trial=process.argv.includes('--preview-live')
 const out=trial?'.state/live-test/site':'docs'
-const live=trial?'http://127.0.0.1:17873/':''
+const live=trial?'http://127.0.0.1:17873/':'https://pip--ootb-spike-26dec--default--sami-299.sprites.app/'
 mkdirSync(out,{recursive:true})
 const trigger=`<button id="watch" type="button" aria-label="Watch the 45 second demo" aria-haspopup="dialog">
 <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8l6 4-6 4z" fill="currentColor"/></svg><span>Watch </span>45s</button>`
@@ -118,7 +118,8 @@ page=replaceOnce(page,'</body>',dialog+'</body>')
 if(live){
  const play='<a id="liveBox" target="_blank" rel="noopener noreferrer" href="'+live+'" aria-label="Try the live Box crossing in a new tab">Try live Box <span aria-hidden="true">↗</span></a>'
  const replay='<button id="recording" hidden>Watch the Box run</button>'
- page=replaceOnce(page,replay,'<div class="boxOptions">'+play+replay+'</div>')
+ page=replaceOnce(page,replay,'<div class="boxOptions">'+play+replay+'</div>'+
+   '<script>if(Date.now()>=Date.parse("2027-01-08T08:00:00Z"))document.getElementById("liveBox").remove()</script>')
  page=replaceOnce(page,'</head>',`<style>
  .boxOptions{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;column-gap:16px;margin-top:8px}
  .boxOptions:has(#recording[hidden]){display:none}

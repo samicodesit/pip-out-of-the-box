@@ -4,6 +4,8 @@ The guest service runs the fixed Twin canyons drawing on a Sprite. The first gap
 
 ## What was verified
 
+The [public check](proof/guest/public.json) ran in a fresh mobile WebKit context over the guest service's public HTTPS URL with no Fly or Box login. The test reloaded at the restore prompt, approved once, downloaded the game and PDF, and reloaded the solved crossing. A different browser context could access neither download. A separate readback on the Sprite verified all four photo versions and both downloads. This check consumed one public start.
+
 On December 26, 2026 two clean browser sessions completed the crossing through an authenticated tunnel to the private Sprite. Neither browser had a Box login. The [desktop check](proof/guest/desktop.json) used Chromium. The [mobile check](proof/guest/mobile.json) opened the new link from the staged page in mobile WebKit. Each session reloaded while waiting for consent and again after the finish. A second browser could not retrieve its files.
 
 The private audit downloaded all four versions of the same file, checked that versions 1 and 3 matched the original and versions 2 and 4 matched the cutout, then read the PDF and HTML back from the same Box folder. Each receipt contains the guest browser hashes alongside the independent Box readback. The two runs have separate receipts.

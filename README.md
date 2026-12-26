@@ -4,7 +4,13 @@ I draw a platform game. Pip playtests it. On one drawing, he asked me to restore
 
 [Play now](https://samicodesit.github.io/pip-out-of-the-box/) · [Watch 45 seconds](https://samicodesit.github.io/pip-out-of-the-box/#film) · [Box files](https://samicodesit.github.io/pip-out-of-the-box/Box.html) · [16 first attempts](https://samicodesit.github.io/pip-out-of-the-box/drawings.html)
 
-## Try it in under a minute
+## Restore a pencil in Box
+
+Choose **[Try live Box](https://pip--ootb-spike-26dec--default--sami-299.sprites.app/)**, then **Let Pip try**. Pip uses a ruler for the first gap. When the pencil falls short of the next one, choose **Restore photo** or **Skip**. The guest service on Fly creates a fresh sample in a dedicated Box account. You never need to sign in or upload anything.
+
+Live runs are limited to 20 starts in total, subject to the Sprite's free credit. If the service is unavailable, choose **Watch replay** on the [game page](https://samicodesit.github.io/pip-out-of-the-box/). You can inspect the [four versions and both downloads](ink/proof/guest/public.json) from a public browser run or read [how guest sessions work](ink/LIVE.md).
+
+## Try a different route in practice
 
 Open [the game](https://samicodesit.github.io/pip-out-of-the-box/) in your browser. You can also download [the original HTML from Box](index.html) and play offline. No sign-in required.
 
@@ -13,7 +19,7 @@ Open [the game](https://samicodesit.github.io/pip-out-of-the-box/) in your brows
 3. Compare the dashed red route with the solid green route. The game remembers the previous solved draft in this tab, including the run in the saved file. It compares only the same base drawing, tools, start and goal. The move count includes file decisions and excludes your click. Open **Notebook** to see Pip's tests.
 4. Choose **Examples** and then **The chasm**. If Pip gets stuck, he tests one new ledge at a time in a copy. Accept the red line to watch a new attempt. **Edit original** returns to your ink.
 
-**Watch the Box run** replays recorded decisions and trajectories. **Let Pip try** runs the planner again. Practice uses temporary file history and never contacts Box. Start with the pen or a built-in drawing. Uncropped camera photos are unreliable.
+**Watch replay** replays recorded decisions and trajectories. **Let Pip try** runs the planner again. Practice uses temporary file history and never contacts Box. Start with the pen or a built-in drawing. Uncropped camera photos are unreliable.
 
 ## What changed when I drew one line
 
@@ -66,7 +72,7 @@ Open the [comparison](demo/field-test.html) and select any thumbnail. The check 
 
 The [earlier film](demo/Studio.mp4) and [original Studio download](demo/Twin%20Canyons.html) predate the comparison feature. Fresh Chromium and mobile WebKit sessions used a private loopback proxy. All external browser requests were blocked. No player signed into Box. A first desktop launch failed before a game was saved while the connector was refreshing. After two successful read checks, the next desktop run finished in 29.39 seconds and mobile finished in 29.56 seconds. A read-only readiness check with limited retries was added before the mobile run. Writes are never retried by this check.
 
-Both completed runs produced four versions of one photo, a [postcard](demo/thanks_for_the_pencils.pdf) and a playable HTML file with identical bytes across the two devices. The audit downloaded each revision, checked the original and cutout bytes, confirmed the folder and compared the two saved outputs. See [desktop](demo/twin-desktop.json) and [mobile](demo/twin-mobile.json). The private server is stopped. This package provides offline practice and verified recordings.
+Both completed runs produced four versions of one photo, a [postcard](demo/thanks_for_the_pencils.pdf) and a playable HTML file with identical bytes across the two devices. The audit downloaded each revision, checked the original and cutout bytes, confirmed the folder and compared the two saved outputs. See [desktop](demo/twin-desktop.json) and [mobile](demo/twin-mobile.json). That private server is stopped. The limited guest service runs separately.
 
 ## What lives on the Sprite
 
@@ -116,7 +122,7 @@ Use a dedicated test Box account. The [Fly connector](https://fly.io/sprites/eco
 4. Select Twin Canyons and approve the restore. Set the same absolute `INK_STATE` path on both the server and audit. With the same server environment, `node ink/audit.mjs` reads back all four versions and the postcard. It expects a completed two-pencil crossing. After adding a small central ledge and finishing with the pencil untouched, run `node ink/audit.mjs --unchanged` to check the second crossing.
 5. The local database retains the latest game per session and enforces the start budget across restarts. A page reload offers to resume a pending crossing. Use a fresh private browser for each player. Every Box run creates real files. Stop the proxy and server when finished.
 
-This is a private demo server. There is no public write endpoint. Only use test drawings you are happy to store in the connected account. Successful courses are embedded in both saved files. A player can approve the in-game restore without Box credentials. There is no external webhook listener in this build.
+Keep this editor private. Only the separate guest server accepts public requests, and it always uses the bundled course and sample photo. Only use test drawings you are happy to store in the connected account. Successful courses are embedded in both saved files. A player can approve the in-game restore without Box credentials. There is no external webhook listener in this build.
 
 ## Earlier testing and limitations
 
