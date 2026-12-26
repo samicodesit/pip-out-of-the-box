@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Out of the Box · Pip’s sketchbook</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<main>
+<header>
+<div class="brand"><svg class="logo" viewBox="0 0 65 64" aria-hidden="true"><g fill="none" stroke="#1b2725" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round">
+<path d="m8 30 24-9 24 9-22 8z" fill="#ab451e"/><path d="M26 13q-4-10-10-6m15 6q0-9 7-10"/>
+<path d="M13 31C8 2 53 5 50 31Q32 47 13 31" fill="#172221"/><ellipse cx="28" cy="23" rx="4" ry="6" fill="white" stroke="none"/><ellipse cx="40" cy="22" rx="4" ry="6" fill="white" stroke="none"/><path d="M30 22v2m11-3v2"/>
+<path d="M8 30v21l26 10 22-10V30l-22 8Z" fill="#ffa635"/><path d="M34 38v23l22-10V30z" fill="#f46236"/>
+<path d="M8 30 1 37l24 9 9-8 9 8 20-9-7-7-22 8z" fill="#ffcc58"/></g></svg><h1>Out of the Box</h1></div>
+<div class="row links">
+  <span id="mode">Connecting</span>
+  <button id="notes" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="15" height="18" rx="2"/><path d="M3 7h4M3 12h4M3 17h4M11 8h5M11 12h4"/></svg>Notebook</button>
+</div>
+</header>
+<div id="variants" role="group" aria-label="All Tools recordings" hidden>
+  <button id="withMemory" aria-pressed="true">With memory</button>
+  <button id="original" aria-pressed="false">Original</button>
+  <button id="amended" hidden aria-pressed="false">With ledge</button>
+</div>
+<nav id="picker" hidden aria-label="Recorded drawings"></nav>
+<section id="book" aria-label="Pip’s sketchbook">
+  <div class="pad">
+    <div class="paper">
+      <div id="surface">
+        <canvas id="page" width="1440" height="832" tabindex="0" aria-label="Draw black lines here" aria-describedby="keyboard"></canvas>
+        <canvas id="world" hidden aria-hidden="true"></canvas>
+      </div>
+    </div>
+    <p id="keyboard" hidden>Use the arrow keys to move. Hold Shift to move farther. Press Space to start or end a stroke.</p>
+    <div id="tools" class="row">
+      <button id="undo"><svg viewBox="0 0 24 24"><path d="M9 4 3 10l6 6M4 10h10q7 0 7 6t-7 6"/></svg>Undo</button>
+      <button id="clear"><svg viewBox="0 0 24 24"><path d="M3 9 14 2l7 10-10 8H8L2 12ZM6 7l8 11M9 20h13"/></svg>Clear</button>
+      <button id="sample"><svg viewBox="0 0 24 24"><path d="M3 4v7h7M3.3 11A9 9 0 1 1 6 19"/></svg>Examples</button>
+      <button id="upload"><svg viewBox="0 0 24 24"><path d="M2 7h5l2-3h6l2 3h5v13H2Z"/><circle cx="12" cy="13" r="4"/></svg>Photo</button>
+      <button id="kit" hidden aria-pressed="false" aria-label="Add a ruler and an eraser" title="Add a ruler and an eraser">
+        <svg viewBox="0 0 42 32" aria-hidden="true"><g transform="rotate(-17 21 16)" stroke-width="1.7" stroke="#172827">
+        <rect x="2" y="6" width="38" height="13" rx="1" fill="#89d9c3"/><path d="M7 6v6m4-6v3m4-3v6m4-6v3m4-3v6m4-6v3m4-3v6m4-6v3" stroke-width="1.4"/></g>
+        <g transform="rotate(13 27 21)" stroke-width="1.7" stroke="#172827"><rect x="18" y="15" width="20" height="13" rx="3" fill="#fa8494"/><path d="M24 15h8v13h-8z" fill="#fff3d8"/></g></svg>
+        <span>Extra tools</span>
+      </button>
+      <input hidden id="photo" type="file" accept="image/*">
+    </div>
+    <div id="compare" hidden>
+      <span class="old"><i></i><span id="oldMoves"></span></span>
+      <span class="new"><i></i><span id="newMoves"></span></span>
+      <button id="paths" aria-pressed="true" aria-controls="world">Hide paths</button>
+    </div>
+    <div id="trail" hidden aria-label="File history">
+      <div id="revisions"></div><span id="caption"></span>
+      <div id="tray" role="img" hidden><i class="rule"></i><i class="rubber"></i></div>
+    </div>
+    <div id="playback" class="row" hidden>
+      <button id="play" class="primary">Play</button>
+      <input id="seek" type="range" min="0" value="0" step="1" aria-label="Replay frame">
+      <span id="time"></span>
+    </div>
+  </div>
+  <div class="margin">
+    <figure>
+      <div id="supplies" hidden aria-hidden="true"><i class="rule"></i><i class="rubber"></i></div>
+      <img id="picture" alt="">
+      <figcaption>pencil.jpg <span id="version"></span></figcaption>
+      <div id="pocket" role="img" hidden><i></i><i></i></div>
+    </figure>
+    <div class="words" role="status" aria-atomic="true">
+      <h2 id="stage" tabindex="-1"></h2>
+      <p id="reason"></p>
+    </div>
+    <div class="controls">
+      <button class="primary" id="start" disabled>Let Pip try <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></button>
+      <div id="approval" class="row" hidden>
+        <button id="yes" class="primary">Restore photo</button><button id="no">Skip</button>
+      </div>
+      <div class="row" id="proposal" hidden>
+        <button id="accept" class="primary">Add ledge</button>
+        <button id="decline">Leave it</button>
+      </div>
+      <div class="row" id="end" hidden>
+        <button class="primary" id="edit">Edit drawing</button>
+        <a id="card" href="/card" download hidden>Postcard PDF</a>
+        <a id="game" href="/game" download hidden>Take the game</a>
+      </div>
+      <button id="resume" hidden>Continue last crossing</button>
+      <button id="tryPage" hidden class="primary">Try this drawing</button>
+      <button id="backPage" hidden>Back to recordings</button>
+      <button id="recording" hidden>Watch the Box run</button>
+      <p id="error" role="alert"></p>
+    </div>
+  </div>
+</section>
+</main>
+<dialog id="examples" aria-labelledby="sampleTitle">
+  <div class="row"><h2 id="sampleTitle" tabindex="-1" autofocus>Pick a page</h2>
+  <button aria-label="Close examples" id="cancelSamples">×</button></div>
+  <div id="pages"></div>
+</dialog>
+<dialog id="camera" aria-labelledby="cameraTitle">
+  <div class="row"><h2 id="cameraTitle" tabindex="-1" autofocus>Find the path</h2>
+  <button aria-label="Close crop" id="cancelCamera">×</button></div>
+  <p id="cropHelp">Drag the corners around one route, left to right. You can also use the arrow keys.</p>
+  <div id="sheets">
+    <div><div id="bounds"><canvas id="source"></canvas>
+      <button aria-label="Top left corner" aria-describedby="cropHelp"></button>
+      <button aria-label="Top right corner" aria-describedby="cropHelp"></button>
+      <button aria-label="Bottom right corner" aria-describedby="cropHelp"></button>
+      <button aria-label="Bottom left corner" aria-describedby="cropHelp"></button>
+    </div></div>
+    <div><canvas id="clean" aria-label="Cleaned drawing with detected start and flag"></canvas></div>
+  </div>
+  <p role="status" id="scanNote"></p>
+  <div class="row">
+    <button id="resetCrop">Reset crop</button>
+    <button id="useCrop" disabled class="primary">Use drawing</button>
+  </div>
+</dialog>
+<dialog id="notebook" aria-labelledby="bookTitle">
+  <div class="row">
+    <h2 id="bookTitle" tabindex="-1" autofocus>Pip’s moves</h2>
+    <button id="close" aria-label="Close notebook"><svg viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></svg></button>
+  </div>
+  <p id="guide"></p>
+  <ol id="moves"></ol>
+  <details id="details">
+    <summary>Technical details</summary>
+    <p id="fingerprints"></p>
+    <p id="model"></p>
+    <pre id="log"></pre>
+  </details>
+</dialog>
+<script>/*BUNDLE*/</script>
+</body>
+</html>

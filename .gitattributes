@@ -1,0 +1,2 @@
+# Preserve byte comparisons of exported games, recorded inputs and frozen source.
+* -text

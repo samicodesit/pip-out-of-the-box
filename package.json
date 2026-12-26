@@ -1,0 +1,28 @@
+{
+  "name": "pip-out-of-the-box",
+  "version": "1.0.0",
+  "description": "A paper creature that borrows a pencil from Box file history.",
+  "scripts": {
+    "build": "node ink/pack.mjs",
+    "start": "node ink/showcase.mjs",
+    "test": "node --test ink/one-line.test.mjs ink/availability.test.mjs ink/kit.test.mjs ink/repair.test.mjs ink/scout.test.mjs ink/sight.test.mjs ink/paper.test.mjs ink/portable/build.test.mjs ink/gift.test.mjs ink/downhill.test.mjs canyon/storage.test.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "type": "module",
+  "dependencies": {
+    "matter-js": "0.20.0",
+    "pdf-lib": "1.17.1",
+    "sharp": "0.35.6"
+  },
+  "private": true,
+  "devDependencies": {
+    "@fontsource/fraunces": "6.0.0",
+    "@fontsource/nunito-sans": "6.0.0",
+    "@fontsource/kalam": "6.0.0",
+    "esbuild": "0.28.2"
+  },
+  "engines": {
+    "node": ">=24.15.0"
+  }
+}

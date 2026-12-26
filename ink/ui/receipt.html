@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src blob: data:; worker-src blob:; base-uri 'none'; form-action 'none'">
+<title>Pip’s Box downloads</title>
+<style>
+@font-face{font-family:Head;src:url(FONT_HEAD)}
+@font-face{font-family:Text;src:url(FONT_TEXT)}
+@font-face{font-family:Hand;src:url(FONT_HAND)}
+*{box-sizing:border-box}
+body{margin:0;background:#f6f1e4 url(NOISE);color:#182a26;font:17px/1.35 Text,sans-serif}
+main{width:min(1140px,93%);margin:clamp(16px,5vh,60px) auto}
+header,footer,.row,nav{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{width:63px}
+h1,h2{font:normal clamp(27px,4vw,47px)/1.07 Head,serif;letter-spacing:-.05em;margin:0}
+h2{font-size:clamp(22px,3vw,32px)}
+header{margin-bottom:26px}
+section{background:#fffcf4 url(NOISE);box-shadow:0 2px 6px #30240e24;padding:24px clamp(16px,3vw,40px);margin-bottom:18px}
+.row{justify-content:space-between}
+.moves{color:#10665c;font:23px Hand,cursive}
+ol{display:flex;gap:20px;align-items:center;list-style:none;padding:0;margin:20px 0 0;flex-wrap:wrap}
+li a{display:flex;align-items:center;gap:10px;font:18px/1.2 Hand,cursive;text-decoration:none}
+img{width:98px;height:68px;object-fit:contain;background:white;padding:3px;box-shadow:1px 2px 4px #382e232d;transform:rotate(-2deg)}
+li:nth-child(even) img{transform:rotate(2deg)}
+img:hover{transform:none}
+a{color:#155d56;min-height:44px;display:inline-flex;align-items:center;justify-content:center;text-underline-offset:4px;padding:2px;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+a:focus:not(:focus-visible){outline:0}
+a:focus-visible{outline:3px solid #006c71;outline-offset:3px}
+.open{border:2px solid #142421;color:#172321;background:#ff8045;box-shadow:0 3px #142421;border-radius:12px;padding:10px 24px;text-decoration:none}
+.open:hover{background:#ff9958}
+.open:active{transform:translateY(2px);box-shadow:0 1px #142421}
+footer{justify-content:space-between;color:#435b53;font-size:15px}
+footer a{font-size:15px}
+p{margin:0}
+@media(max-width:850px){
+ main{width:min(94%,600px);margin:18px auto}
+ .logo{width:43px}header{gap:7px;margin-bottom:16px}
+ h1{font-size:clamp(22px,6.6vw,35px)}
+ section{padding:18px 14px}
+ .moves{font-size:18px}nav{width:100%;gap:16px;font-size:16px}
+ ol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 8px}
+ li a{font-size:15px;gap:7px}
+ img{width:clamp(56px,17vw,88px);height:auto;aspect-ratio:1.4}footer{gap:0}
+}
+</style></head>
+<body><main>
+<header>LOGO<h1>What Pip saved in Box</h1></header>
+<p id="status" role="status">Checking the downloads against the Sprite’s records…</p>
+<div id="runs"></div>
+<footer><span id="result"></span><nav><a id="report" download="box-audit.json">Download audit</a></nav></footer>
+</main>
+<script type="application/json" id="files">FILES</script>
+<script>
+const data=JSON.parse(document.getElementById('files').textContent)
+const statusText=document.getElementById('status')
+async function check(encoded,expected,type){
+ const bytes=Uint8Array.from(atob(encoded),c=>c.charCodeAt(0))
+ const result=await crypto.subtle.digest('SHA-256',bytes)
+ const digest=Array.from(new Uint8Array(result),v=>v.toString(16).padStart(2,'0')).join('')
+ if(digest!==expected)throw Error('Mismatched file')
+ return URL.createObjectURL(new Blob([bytes],{type}))
+}
+async function render(){
+ const reports=[],fragment=document.createDocumentFragment()
+ for(const [i,run] of data.runs.entries()){
+  const {audit:a,game,pdf}=run
+  reports.push(a)
+  const section=document.createElement('section')
+  const link=await check(game,a.playable.sha256,'text/html;charset=utf-8')
+  const note=await check(pdf,a.pdfSha256,'application/pdf')
+  section.innerHTML='<div class="row"><h2>'+(i?'One extra line':'First drawing')+'</h2><span class="moves">'+a.decisions+' moves</span><nav><a download="thanks_for_the_pencils.pdf" href="'+note+'">Postcard PDF</a><a href="'+link+'" class="open" download="Play Pip.html">Play Pip.html ↓</a></nav></div><ol aria-label="Pencil photo versions"></ol>'
+  for(const record of a.versions){
+   const image=await check(data.photos[(record.version-1)%2],record.sha256,'image/jpeg')
+   const li=document.createElement('li')
+   const caption=['Original','Taken','Restored','Taken again'][record.version-1]
+   li.innerHTML='<a download="pencil-v'+record.version+'.jpg" href="'+image+'"><img alt="" src="'+image+'"><span>v'+record.version+'<br>'+caption+'</span></a>'
+   section.querySelector('ol').append(li)
+  }
+  fragment.append(section)
+ }
+ document.getElementById('report').href=URL.createObjectURL(new Blob([JSON.stringify(reports,null,2)],{type:'application/json'}))
+ document.getElementById('runs').append(fragment)
+ document.getElementById('result').textContent='Offline copies verified against the Fly Sprite’s Box audit.'
+ statusText.hidden=true
+}
+render().catch(()=>{statusText.textContent='Couldn’t verify these files. Open the original download in a current browser.';document.getElementById('report').hidden=true})
+</script></body></html>

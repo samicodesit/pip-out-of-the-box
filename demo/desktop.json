@@ -1,0 +1,272 @@
+{
+  "utc": "2026-12-26T17:33:26.594Z",
+  "extractions": 2,
+  "decisions": 7,
+  "trace": [
+    {
+      "command": "extract_object",
+      "success": true,
+      "source": "Scout 1 / learned action ranking + Matter.js search",
+      "options": [
+        "walk L1",
+        "walk L2",
+        "jump L2",
+        "extract_object",
+        "list_versions",
+        "stop"
+      ],
+      "request": "473021a08e9413cc0f85cf5844ecc6d6d61a410e140cad4685a2cd639495f4e8"
+    },
+    {
+      "command": "list_versions",
+      "success": true,
+      "source": "Scout 1 / learned action ranking + Matter.js search",
+      "options": [
+        "walk L1",
+        "walk L2",
+        "jump L2",
+        "place_object L2",
+        "list_versions",
+        "stop"
+      ],
+      "request": "8712ae877adccd973e15bb7912be092a8bbcc2017bcf25e00696791f55ac2815"
+    },
+    {
+      "command": "ask_restore",
+      "success": true,
+      "source": "Scout 1 / learned action ranking + Matter.js search",
+      "options": [
+        "walk L1",
+        "walk L2",
+        "jump L2",
+        "place_object L2",
+        "ask_restore",
+        "stop"
+      ],
+      "request": "d11ea78714cb44c790f29480ba45cac54a4fd5516b836fb5a93cb4609392019f"
+    },
+    {
+      "command": "human",
+      "success": true,
+      "source": "player"
+    },
+    {
+      "command": "extract_object",
+      "success": true,
+      "source": "Scout 1 / learned action ranking + Matter.js search",
+      "options": [
+        "walk L1",
+        "walk L2",
+        "jump L2",
+        "place_object L2",
+        "extract_object",
+        "stop"
+      ],
+      "request": "bed2a2ba857beb60a68ece80192e02c33682560b4e64cb3931e5c14cf08fa64e"
+    },
+    {
+      "command": "tape_objects",
+      "success": true,
+      "source": "Scout 1 / learned action ranking + Matter.js search",
+      "options": [
+        "walk L1",
+        "walk L2",
+        "jump L2",
+        "place_object L2",
+        "tape_objects",
+        "list_versions",
+        "stop"
+      ],
+      "request": "d71d4a19251f497ccf673896cb44d5657e14bb3751036f7714c49e3dd8225a85"
+    },
+    {
+      "command": "place_object L2",
+      "success": true,
+      "source": "Scout 1 / learned action ranking + Matter.js search",
+      "options": [
+        "walk L1",
+        "walk L2",
+        "jump L2",
+        "place_object L2",
+        "list_versions",
+        "stop"
+      ],
+      "request": "fb6f8bc4107c575a9b1342267121edf3a6b18d8e694549b16e6b6cf087747005"
+    },
+    {
+      "command": "walk L2",
+      "success": true,
+      "source": "Scout 1 / learned action ranking + Matter.js search",
+      "options": [
+        "walk L1",
+        "walk L2",
+        "jump L2",
+        "push left",
+        "push right",
+        "list_versions",
+        "stop"
+      ],
+      "request": "17faf13d2807c3bc98de7297c0762923edae4ef8ceb2f36c6febefb53a382a1f"
+    }
+  ],
+  "oneFile": true,
+  "versions": [
+    {
+      "version": 1,
+      "bytes": 242753,
+      "sha256": "ca6c24f0b575dd02695918272a808d049bb4398b1384656ff0fabdcb47560713"
+    },
+    {
+      "version": 2,
+      "bytes": 61681,
+      "sha256": "af8851ae61b35dfc0df180ad804b0cd76b635f112fb19a634f74bea66bea88e0"
+    },
+    {
+      "version": 3,
+      "bytes": 242753,
+      "sha256": "ca6c24f0b575dd02695918272a808d049bb4398b1384656ff0fabdcb47560713"
+    },
+    {
+      "version": 4,
+      "bytes": 61681,
+      "sha256": "af8851ae61b35dfc0df180ad804b0cd76b635f112fb19a634f74bea66bea88e0"
+    }
+  ],
+  "sameFolder": true,
+  "pdfBytes": 12653,
+  "pdfSha256": "7148af48c349943f91577f4f73845df5a9661a8036014cf75230c70cbf9bf53c",
+  "planner": [
+    {
+      "command": "extract_object",
+      "model": "Scout 1 / learned action ranking + Matter.js search",
+      "planned": [
+        "extract_object",
+        "list_versions",
+        "ask_restore",
+        "extract_object",
+        "tape_objects",
+        "place_object L2",
+        "walk L2"
+      ],
+      "stats": {
+        "tested": 8,
+        "rollouts": 12,
+        "reused": 12,
+        "ranked": 12,
+        "edges": 22,
+        "limited": false
+      }
+    },
+    {
+      "command": "list_versions",
+      "model": "Scout 1 / learned action ranking + Matter.js search",
+      "planned": [
+        "list_versions",
+        "ask_restore",
+        "extract_object",
+        "tape_objects",
+        "place_object L2",
+        "walk L2"
+      ],
+      "stats": {
+        "tested": 0,
+        "rollouts": 0,
+        "reused": 17,
+        "ranked": 11,
+        "edges": 19,
+        "limited": false
+      }
+    },
+    {
+      "command": "ask_restore",
+      "model": "Scout 1 / learned action ranking + Matter.js search",
+      "planned": [
+        "ask_restore",
+        "extract_object",
+        "tape_objects",
+        "place_object L2",
+        "walk L2"
+      ],
+      "stats": {
+        "tested": 0,
+        "rollouts": 0,
+        "reused": 14,
+        "ranked": 9,
+        "edges": 15,
+        "limited": false
+      }
+    },
+    {
+      "command": "extract_object",
+      "model": "Scout 1 / learned action ranking + Matter.js search",
+      "planned": [
+        "extract_object",
+        "tape_objects",
+        "place_object L2",
+        "walk L2"
+      ],
+      "stats": {
+        "tested": 0,
+        "rollouts": 0,
+        "reused": 11,
+        "ranked": 7,
+        "edges": 11,
+        "limited": false
+      }
+    },
+    {
+      "command": "tape_objects",
+      "model": "Scout 1 / learned action ranking + Matter.js search",
+      "planned": [
+        "tape_objects",
+        "place_object L2",
+        "walk L2"
+      ],
+      "stats": {
+        "tested": 0,
+        "rollouts": 0,
+        "reused": 7,
+        "ranked": 5,
+        "edges": 7,
+        "limited": false
+      }
+    },
+    {
+      "command": "place_object L2",
+      "model": "Scout 1 / learned action ranking + Matter.js search",
+      "planned": [
+        "place_object L2",
+        "walk L2"
+      ],
+      "stats": {
+        "tested": 0,
+        "rollouts": 0,
+        "reused": 4,
+        "ranked": 3,
+        "edges": 4,
+        "limited": false
+      }
+    },
+    {
+      "command": "walk L2",
+      "model": "Scout 1 / learned action ranking + Matter.js search",
+      "planned": [
+        "walk L2"
+      ],
+      "stats": {
+        "tested": 0,
+        "rollouts": 0,
+        "reused": 1,
+        "ranked": 1,
+        "edges": 1,
+        "limited": false
+      }
+    }
+  ],
+  "playable": {
+    "sha256": "85ebe0fcfc27ba57a2664326c55e1f27ed2a392134a55a625797058d9370b087",
+    "bytes": 1306058,
+    "sameFolder": true
+  },
+  "releaseBundle": "473bac964dcfcf95067fb6ad8fd3ee1209b40a72e480d854f8d1a5fc3a880590"
+}

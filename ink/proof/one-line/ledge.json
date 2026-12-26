@@ -1,0 +1,12 @@
+{
+  "steps": [
+    "Pick up the ruler",
+    "Build a bridge to ledge 2",
+    "Walk to ledge 2",
+    "Jump to ledge 3",
+    "Walk to ledge 3"
+  ],
+  "heading": "Pip made it!",
+  "log": "1. extract_object ruler\nTook the ruler from the kit.\n14 new physics tests, 0 reused, 5 steps planned\n\nPreviews\njump L3 (blocked) Landing out of reach.\nwalk L3 (blocked) Lost footing while walking.\njump L2 (blocked) Landing out of reach.\nwalk L2 (blocked) Lost footing while walking.\nextract_object (possible) Took a 118 px pencil. The photo now has a hole.\nextract_object eraser (possible) Took the eraser from the kit.\nextract_object ruler (possible) Took the ruler from the kit.\n\n2. place_object L2\nPlaced a ruler bridge to L2.\n0 new physics tests, 7 reused, 4 steps planned\n\nPreviews\nplace_object L2 (possible) Placed a ruler bridge to L2.\n\n3. walk L2\nWalked to L2.\n0 new physics tests, 6 reused, 3 steps planned\n\nPreviews\nwalk L3 (blocked) Lost footing while walking.\njump L3 (blocked) No stable footing.\nwalk L2 (possible) Walked to L2.\n\n4. jump L3\nLanded on L3.\n0 new physics tests, 3 reused, 2 steps planned\n\nPreviews\nwalk L3 (blocked) Lost footing while walking.\njump L3 (possible) Landed on L3.\n\n5. walk L3\nWalked to L3.\n0 new physics tests, 1 reused, 1 steps planned\n\nPreviews\nwalk L3 (goal) Walked to L3.",
+  "version": "v1"
+}

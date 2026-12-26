@@ -1,0 +1,36 @@
+{
+  "manifestSha256": "32607b7d87a4df389914052a0278d6db6b83c17f29d63f3f52f18f27d9880efa",
+  "expected": 16,
+  "protocol": "Original release, then full kit on untouched ink. Yes when asked to restore, simulated storage only. One optional fresh game on accepted ink only when kit stops. No retries. Invalid input and errors count as failures.",
+  "node": "v24.15.0",
+  "sharp": "0.35.6",
+  "classic": {
+    "src/vision.ts": "fa841c9d7da14d5882a34d5e0bb437803d2b1cf20ce8d5f5d931dca7653b939a",
+    "src/physics.ts": "6b341b0d271d644c931542c0acb0bfeb053d9f602874901f7b0ec50e10ad93a5",
+    "ink/world.mjs": "c9d505d636b03b4d10703527084c6690c8458887df1f682282cfea94c21130cf",
+    "ink/agent.mjs": "c065771c380f3f63bb5fbbd123ac307b4c3114a0bfe440b0c954930b00398420",
+    "ink/scout.mjs": "1d5d9aa34135394fe867bab3604ef887baeea515d4c42a51e7460a47bbed21b9",
+    "ink/model.mjs": "8c10f378a38d1bab61f08654b0dd7bffa554933fd4f5dc6a61445a05c6694f1a",
+    "ink/snapshot.mjs": "57f1a87e8451b7feaf72246f27749260341400b91c083e49a0a7a391fedd0f0d",
+    "ink/scout-weights.mjs": "1c661f79b5522a6c47b516d5d6e9696748b05398eea537a9fd28a6224e0148c7",
+    "ink/scout-training.mjs": "1233929a6ee851ae6fe66a11d7c9229ce7abd58857cc880f3be09064d2a632dc",
+    "evidence/geometry.json": "fd4b8302c82845de8e75e6c1d5977d10b5623ba10df0010f81e9ec9ebc628423",
+    "package-lock.json": "6ad4a02260392d672b4a57d4ae26ed323384a3ffb625d2dc02d678007bb39bdf"
+  },
+  "studio": {
+    "src/vision.ts": "65b4bc8726d515721f350bc01c4aeee4b07a1ae33a0d83c5ec7cadc754f0d550",
+    "src/physics.ts": "b639a43160a1ce162177e39e899f43dbebd2ecac98dd26742f34d48195daf0ea",
+    "ink/world.mjs": "2e4e38f417ab97d867f3e3f0cee728f0bcfd0662f8c55c089f1bbc721ddfc00e",
+    "ink/agent.mjs": "f6a062d289480ec269fd1767dbd9112f22ce8a66017853f0f2fc119a3e174e9a",
+    "ink/scout.mjs": "4bb6dd4bedd23b65076e323f9c5a78240b5e15c46dca957247a3bbcbef39036f",
+    "ink/model.mjs": "8c10f378a38d1bab61f08654b0dd7bffa554933fd4f5dc6a61445a05c6694f1a",
+    "ink/snapshot.mjs": "034f5fdcdf505f3b2d611844c7356851a87971608cc9d5a5e6ba53ff5e506cdd",
+    "ink/scout-weights.mjs": "1c661f79b5522a6c47b516d5d6e9696748b05398eea537a9fd28a6224e0148c7",
+    "ink/scout-training.mjs": "1233929a6ee851ae6fe66a11d7c9229ce7abd58857cc880f3be09064d2a632dc",
+    "evidence/geometry.json": "fd4b8302c82845de8e75e6c1d5977d10b5623ba10df0010f81e9ec9ebc628423",
+    "package-lock.json": "6ad4a02260392d672b4a57d4ae26ed323384a3ffb625d2dc02d678007bb39bdf",
+    "ink/repair.mjs": "807c23435eb24c7c6f275d8294b2b56bcfc877f7e0558db5cad64876dc213986",
+    "ink/kit.mjs": "432108edaeaa69e25d7a9adb3662f7ba294379039f36c16e02f9a3382d862335",
+    "ink/field-test.mjs": "c176304e26f872ce2d8a24ee34842cf4704cb70721086d036f30d802eca82b16"
+  }
+}

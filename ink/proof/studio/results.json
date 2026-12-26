@@ -1,0 +1,633 @@
+{
+  "freeze": "14fb2ccb8127f0cf4260919f3d9cac7f45f855c82d1527184844d5e52efb85b2",
+  "counts": {
+    "classic": 10,
+    "kit": 14,
+    "proposed": 2,
+    "amended": 2
+  },
+  "rows": [
+    {
+      "file": "01.png",
+      "sha256": "38d018b0198413f10129f793dd23c3a7e3f4d70d91337632603b14ea9f4f879b",
+      "category": "ordinary",
+      "original": {
+        "stage": "solved",
+        "version": 1,
+        "ms": 199,
+        "reason": "Stable at the flag.",
+        "restore": false,
+        "actions": [
+          "jump L2",
+          "jump L3",
+          "walk L3"
+        ],
+        "physicsTests": 5
+      },
+      "kit": {
+        "stage": "solved",
+        "version": 1,
+        "ms": 107,
+        "reason": "Stable at the flag.",
+        "restore": false,
+        "actions": [
+          "jump L2",
+          "jump L3",
+          "walk L3"
+        ],
+        "physicsTests": 5
+      },
+      "proposal": null,
+      "amended": null,
+      "issue": null
+    },
+    {
+      "file": "02.png",
+      "sha256": "1734a6add66a7d6b24f5161e5eb37c551dc686daa655e472e57fed952269f60c",
+      "category": "ordinary",
+      "original": {
+        "stage": "solved",
+        "version": 1,
+        "ms": 196,
+        "reason": "Stable at the flag.",
+        "restore": false,
+        "actions": [
+          "jump L3",
+          "jump L5",
+          "jump L7",
+          "walk L7"
+        ],
+        "physicsTests": 9
+      },
+      "kit": {
+        "stage": "solved",
+        "version": 1,
+        "ms": 137,
+        "reason": "Stable at the flag.",
+        "restore": false,
+        "actions": [
+          "jump L3",
+          "jump L5",
+          "jump L7",
+          "walk L7"
+        ],
+        "physicsTests": 17
+      },
+      "proposal": null,
+      "amended": null,
+      "issue": null
+    },
+    {
+      "file": "03.png",
+      "sha256": "f740e2472108876962acdd4560fd7861b3d3c4899bde004d59b30662abcf8491",
+      "category": "ordinary",
+      "original": {
+        "stage": "solved",
+        "version": 1,
+        "ms": 145,
+        "reason": "Stable at the flag.",
+        "restore": false,
+        "actions": [
+          "jump L2",
+          "jump L3",
+          "jump L4",
+          "walk L4"
+        ],
+        "physicsTests": 6
+      },
+      "kit": {
+        "stage": "solved",
+        "version": 1,
+        "ms": 87,
+        "reason": "Stable at the flag.",
+        "restore": false,
+        "actions": [
+          "jump L2",
+          "jump L3",
+          "jump L4",
+          "walk L4"
+        ],
+        "physicsTests": 10
+      },
+      "proposal": null,
+      "amended": null,
+      "issue": null
+    },
+    {
+      "file": "04.png",
+      "sha256": "045458c56735536f82ca47399dceb52a665b47e105b08fa61a2a41ecd3fdd69a",
+      "category": "ordinary",
+      "original": {
+        "stage": "solved",
+        "version": 1,
+        "ms": 180,
+        "reason": "Stable at the flag.",
+        "restore": false,
+        "actions": [
+          "jump L3",
+          "jump L5",
+          "walk L5"
+        ],
+        "physicsTests": 8
+      },
+      "kit": {
+        "stage": "solved",
+        "version": 1,
+        "ms": 130,
+        "reason": "Stable at the flag.",
+        "restore": false,
+        "actions": [
+          "jump L3",
+          "jump L5",
+          "walk L5"
+        ],
+        "physicsTests": 8
+      },
+      "proposal": null,
+      "amended": null,
+      "issue": null
+    },
+    {
+      "file": "05.png",
+      "sha256": "5645d708018d449f19f6295bf5a87d7ddca2fb805e0cad478c3b89542572499c",
+      "category": "gap-24-27",
+      "original": {
+        "stage": "solved",
+        "version": 4,
+        "ms": 189,
+        "reason": "Stable at the flag.",
+        "restore": true,
+        "actions": [
+          "extract_object",
+          "list_versions",
+          "ask_restore",
+          "human",
+          "extract_object",
+          "tape_objects",
+          "place_object L2",
+          "walk L2"
+        ],
+        "physicsTests": 8
+      },
+      "kit": {
+        "stage": "solved",
+        "version": 2,
+        "ms": 102,
+        "reason": "Stable at the flag.",
+        "restore": false,
+        "actions": [
+          "extract_object",
+          "extract_object ruler",
+          "tape_objects",
+          "place_object L2",
+          "walk L2"
+        ],
+        "physicsTests": 11
+      },
+      "proposal": null,
+      "amended": null,
+      "issue": null
+    },
+    {
+      "file": "06.png",
+      "sha256": "592f6e36c9103988298290c96bf9b06365ce71c37c36926803a4eb9daf96fee4",
+      "category": "gap-24-27",
+      "original": {
+        "stage": "solved",
+        "version": 4,
+        "ms": 205,
+        "reason": "Stable at the flag.",
+        "restore": true,
+        "actions": [
+          "extract_object",
+          "list_versions",
+          "ask_restore",
+          "human",
+          "extract_object",
+          "tape_objects",
+          "place_object L2",
+          "walk L2"
+        ],
+        "physicsTests": 8
+      },
+      "kit": {
+        "stage": "solved",
+        "version": 2,
+        "ms": 120,
+        "reason": "Stable at the flag.",
+        "restore": false,
+        "actions": [
+          "extract_object",
+          "extract_object ruler",
+          "tape_objects",
+          "place_object L2",
+          "walk L2"
+        ],
+        "physicsTests": 19
+      },
+      "proposal": null,
+      "amended": null,
+      "issue": null
+    },
+    {
+      "file": "07.png",
+      "sha256": "db9cc64e9a90229083e614a462682284f3df8550893b04591954f4cb500d15bf",
+      "category": "gap-19.5-21.5",
+      "original": {
+        "stage": "solved",
+        "version": 4,
+        "ms": 224,
+        "reason": "Stable at the flag.",
+        "restore": true,
+        "actions": [
+          "extract_object",
+          "list_versions",
+          "ask_restore",
+          "human",
+          "extract_object",
+          "tape_objects",
+          "place_object L2",
+          "walk L2"
+        ],
+        "physicsTests": 14
+      },
+      "kit": {
+        "stage": "solved",
+        "version": 1,
+        "ms": 78,
+        "reason": "Stable at the flag.",
+        "restore": false,
+        "actions": [
+          "extract_object ruler",
+          "place_object L2",
+          "walk L2"
+        ],
+        "physicsTests": 7
+      },
+      "proposal": null,
+      "amended": null,
+      "issue": null
+    },
+    {
+      "file": "08.png",
+      "sha256": "2c4bd2ed4a6cfa63751fdec069e159d50bc67f97ba8525a238d492500df3fbfc",
+      "category": "gap-19.5-21.5",
+      "original": {
+        "stage": "stuck",
+        "version": 1,
+        "ms": 169,
+        "reason": "None of the routes I tried reached the flag.",
+        "restore": false,
+        "actions": [
+          "stop"
+        ],
+        "physicsTests": 41
+      },
+      "kit": {
+        "stage": "solved",
+        "version": 1,
+        "ms": 88,
+        "reason": "Stable at the flag.",
+        "restore": false,
+        "actions": [
+          "extract_object ruler",
+          "place_object L2",
+          "walk L2",
+          "jump L3",
+          "walk L3"
+        ],
+        "physicsTests": 24
+      },
+      "proposal": null,
+      "amended": null,
+      "issue": null
+    },
+    {
+      "file": "09.png",
+      "sha256": "d942f9b1ae7376ad34a2f532ffa5da5b2275b99f5a81c72ddee985939064e46c",
+      "category": "high-step",
+      "original": {
+        "stage": "solved",
+        "version": 2,
+        "ms": 95,
+        "reason": "Stable at the flag.",
+        "restore": false,
+        "actions": [
+          "extract_object",
+          "place_object L2",
+          "walk L2"
+        ],
+        "physicsTests": 5
+      },
+      "kit": {
+        "stage": "solved",
+        "version": 1,
+        "ms": 69,
+        "reason": "Stable at the flag.",
+        "restore": false,
+        "actions": [
+          "extract_object eraser",
+          "place_object L2",
+          "jump E1",
+          "jump L2",
+          "walk L2"
+        ],
+        "physicsTests": 15
+      },
+      "proposal": null,
+      "amended": null,
+      "issue": null
+    },
+    {
+      "file": "10.png",
+      "sha256": "3c8c9eb20d4af83edbb39be4a33ab1bacaf74e883646c2955e67522d0b9b6aff",
+      "category": "high-step",
+      "original": {
+        "stage": "stuck",
+        "version": 1,
+        "ms": 184,
+        "reason": "None of the routes I tried reached the flag.",
+        "restore": false,
+        "actions": [
+          "stop"
+        ],
+        "physicsTests": 62
+      },
+      "kit": {
+        "stage": "solved",
+        "version": 1,
+        "ms": 104,
+        "reason": "Stable at the flag.",
+        "restore": false,
+        "actions": [
+          "extract_object eraser",
+          "place_object L2",
+          "jump E1",
+          "jump L2",
+          "jump L3",
+          "walk L3"
+        ],
+        "physicsTests": 23
+      },
+      "proposal": null,
+      "amended": null,
+      "issue": null
+    },
+    {
+      "file": "11.png",
+      "sha256": "75b7a61b0ba2a5069bad8dcbfb322227e2ffc752a0be3df8a7e7b62227c66ba9",
+      "category": "gap-32.5-35.5",
+      "original": {
+        "stage": "stuck",
+        "version": 1,
+        "ms": 108,
+        "reason": "None of the routes I tried reached the flag.",
+        "restore": false,
+        "actions": [
+          "stop"
+        ],
+        "physicsTests": 17
+      },
+      "kit": {
+        "stage": "solved",
+        "version": 2,
+        "ms": 75,
+        "reason": "Stable at the flag.",
+        "restore": false,
+        "actions": [
+          "extract_object",
+          "extract_object ruler",
+          "tape_objects",
+          "place_object L2",
+          "walk L2"
+        ],
+        "physicsTests": 11
+      },
+      "proposal": null,
+      "amended": null,
+      "issue": null
+    },
+    {
+      "file": "12.png",
+      "sha256": "440d57dede2d0fc87c00fe53e811e70e201baecb98a0dbd1efabcaa981fd1502",
+      "category": "gap-32.5-35.5",
+      "original": {
+        "stage": "stuck",
+        "version": 1,
+        "ms": 184,
+        "reason": "None of the routes I tried reached the flag.",
+        "restore": false,
+        "actions": [
+          "stop"
+        ],
+        "physicsTests": 37
+      },
+      "kit": {
+        "stage": "solved",
+        "version": 2,
+        "ms": 157,
+        "reason": "Stable at the flag.",
+        "restore": false,
+        "actions": [
+          "extract_object",
+          "extract_object ruler",
+          "tape_objects",
+          "place_object L3",
+          "walk L3"
+        ],
+        "physicsTests": 23
+      },
+      "proposal": null,
+      "amended": null,
+      "issue": null
+    },
+    {
+      "file": "13.png",
+      "sha256": "38a8c1933227b367ef06734a20304c3f1fb62d56b5e84a34f229272260e8e3f8",
+      "category": "gap-40-50",
+      "original": {
+        "stage": "stuck",
+        "version": 1,
+        "ms": 132,
+        "reason": "None of the routes I tried reached the flag.",
+        "restore": false,
+        "actions": [
+          "stop"
+        ],
+        "physicsTests": 28
+      },
+      "kit": {
+        "stage": "stuck",
+        "version": 1,
+        "ms": 46,
+        "reason": "None of the routes I tried reached the flag.",
+        "restore": false,
+        "actions": [
+          "stop"
+        ],
+        "physicsTests": 2
+      },
+      "proposal": {
+        "line": [
+          330,
+          200,
+          374,
+          200
+        ],
+        "width": 8,
+        "length": 44,
+        "attempts": 1,
+        "gap": 304,
+        "rise": -8,
+        "moves": 3,
+        "requiresRestore": false
+      },
+      "amended": {
+        "stage": "solved",
+        "version": 1,
+        "ms": 61,
+        "reason": "Stable at the flag.",
+        "restore": false,
+        "actions": [
+          "jump L2",
+          "jump L3",
+          "walk L3"
+        ],
+        "physicsTests": 5
+      },
+      "issue": null
+    },
+    {
+      "file": "14.png",
+      "sha256": "d31444cab1a2a720ecdc4e922fe8919849d99318c826ef21c84badaeea7e12c6",
+      "category": "gap-40-50",
+      "original": {
+        "stage": "stuck",
+        "version": 1,
+        "ms": 128,
+        "reason": "None of the routes I tried reached the flag.",
+        "restore": false,
+        "actions": [
+          "stop"
+        ],
+        "physicsTests": 17
+      },
+      "kit": {
+        "stage": "stuck",
+        "version": 1,
+        "ms": 61,
+        "reason": "None of the routes I tried reached the flag.",
+        "restore": false,
+        "actions": [
+          "stop"
+        ],
+        "physicsTests": 2
+      },
+      "proposal": {
+        "line": [
+          408,
+          262,
+          440,
+          262
+        ],
+        "width": 8,
+        "length": 32,
+        "attempts": 1,
+        "gap": 334,
+        "rise": 24,
+        "moves": 7,
+        "requiresRestore": false
+      },
+      "amended": {
+        "stage": "solved",
+        "version": 2,
+        "ms": 116,
+        "reason": "Stable at the flag.",
+        "restore": false,
+        "actions": [
+          "extract_object",
+          "extract_object ruler",
+          "tape_objects",
+          "place_object L2",
+          "walk L2",
+          "jump L3",
+          "walk L3"
+        ],
+        "physicsTests": 19
+      },
+      "issue": null
+    },
+    {
+      "file": "15.png",
+      "sha256": "45af906cb73c0834ad903e886b79ef30ba1e8aa9d4ca00be3eaa11ff05f46a5b",
+      "category": "challenge-ridge",
+      "original": {
+        "stage": "solved",
+        "version": 1,
+        "ms": 137,
+        "reason": "Stable at the flag.",
+        "restore": false,
+        "actions": [
+          "jump L2",
+          "jump L3",
+          "walk L3"
+        ],
+        "physicsTests": 5
+      },
+      "kit": {
+        "stage": "solved",
+        "version": 1,
+        "ms": 109,
+        "reason": "Stable at the flag.",
+        "restore": false,
+        "actions": [
+          "jump L2",
+          "jump L3",
+          "walk L3"
+        ],
+        "physicsTests": 5
+      },
+      "proposal": null,
+      "amended": null,
+      "issue": null
+    },
+    {
+      "file": "16.png",
+      "sha256": "a1adfd0053042c92c0005869b780f4fa621389c319024395fb02e390c7809c67",
+      "category": "challenge-stepping-stones",
+      "original": {
+        "stage": "solved",
+        "version": 1,
+        "ms": 171,
+        "reason": "Stable at the flag.",
+        "restore": false,
+        "actions": [
+          "jump L2",
+          "jump L3",
+          "jump L4",
+          "jump L5",
+          "walk L5"
+        ],
+        "physicsTests": 11
+      },
+      "kit": {
+        "stage": "solved",
+        "version": 1,
+        "ms": 114,
+        "reason": "Stable at the flag.",
+        "restore": false,
+        "actions": [
+          "jump L2",
+          "jump L3",
+          "jump L4",
+          "jump L5",
+          "walk L5"
+        ],
+        "physicsTests": 15
+      },
+      "proposal": null,
+      "amended": null,
+      "issue": null
+    }
+  ]
+}

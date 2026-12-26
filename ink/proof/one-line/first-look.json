@@ -1,0 +1,13 @@
+{
+  "steps": [
+    "Pick up the eraser",
+    "Set down the eraser",
+    "Jump onto the eraser",
+    "Jump to ledge 2",
+    "Jump to ledge 3",
+    "Walk to ledge 3"
+  ],
+  "heading": "Pip made it!",
+  "log": "1. extract_object eraser\nTook the eraser from the kit.\n23 new physics tests, 0 reused, 6 steps planned\n\nPreviews\njump L3 (blocked) Landing out of reach.\nwalk L3 (blocked) Lost footing while walking.\njump L2 (blocked) Too high to jump.\nwalk L2 (blocked) Lost footing while walking.\nextract_object (possible) Took a 118 px pencil. The photo now has a hole.\nextract_object eraser (possible) Took the eraser from the kit.\nextract_object ruler (possible) Took the ruler from the kit.\n\n2. place_object L2\nPlaced the eraser step on L1 toward L2.\n0 new physics tests, 14 reused, 5 steps planned\n\nPreviews\nplace_object L2 (possible) Placed the eraser step on L1 toward L2.\n\n3. jump E1\nLanded on E1.\n0 new physics tests, 13 reused, 4 steps planned\n\nPreviews\nwalk L3 (blocked) Lost footing while walking.\njump L3 (blocked) Landing out of reach.\nwalk L2 (blocked) Lost footing while walking.\njump L2 (blocked) Too high to jump.\nwalk E1 (blocked) Landed off target.\njump E1 (possible) Landed on E1.\n\n4. jump L2\nLanded on L2.\n0 new physics tests, 7 reused, 3 steps planned\n\nPreviews\nwalk L3 (blocked) Lost footing while walking.\njump L3 (blocked) Landing out of reach.\nwalk L2 (blocked) Lost footing while walking.\njump L2 (possible) Landed on L2.\n\n5. jump L3\nLanded on L3.\n0 new physics tests, 3 reused, 2 steps planned\n\nPreviews\nwalk L3 (blocked) Lost footing while walking.\njump L3 (possible) Landed on L3.\n\n6. walk L3\nWalked to L3.\n0 new physics tests, 1 reused, 1 steps planned\n\nPreviews\nwalk L3 (goal) Walked to L3.",
+  "version": "v1"
+}
