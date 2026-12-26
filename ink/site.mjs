@@ -8,7 +8,11 @@ function replaceOnce(text,marker,content){
  if(text.split(marker).length!==2)throw Error('Missing or ambiguous '+marker)
  return text.replace(marker,()=>content)
 }
-mkdirSync('docs',{recursive:true})
+// A loopback-only preview must never end up in the Pages directory.
+const trial=process.argv.includes('--preview-live')
+const out=trial?'.state/live-test/site':'docs'
+const live=trial?'http://127.0.0.1:17873/':''
+mkdirSync(out,{recursive:true})
 const trigger=`<button id="watch" type="button" aria-label="Watch the 45 second demo" aria-haspopup="dialog">
 <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8l6 4-6 4z" fill="currentColor"/></svg><span>Watch </span>45s</button>`
 const dialog=`<dialog id="film" aria-labelledby="filmTitle">
@@ -111,8 +115,22 @@ let page=replaceOnce(base,"default-src 'none';","default-src 'none'; media-src '
 page=replaceOnce(page,'</head>', '<meta name="description" content="Draw a platform game. Watch Pip test your gaps, borrow a pencil from Box history and find another way when you change a line."><style>'+style+'</style></head>')
 page=replaceOnce(page,'<button id="notes"',trigger+'<button id="notes"')
 page=replaceOnce(page,'</body>',dialog+'</body>')
-write('docs/index.html',page)
-write('docs/.nojekyll','')
-copy('demo/Box.html','docs/Box.html')
-copy('demo/field-test.html','docs/drawings.html')
-copy('demo/Pip-in-45.mp4','docs/Pip.mp4')
+if(live){
+ const play='<a id="liveBox" target="_blank" rel="noopener noreferrer" href="'+live+'" aria-label="Try the live Box crossing in a new tab">Try live Box <span aria-hidden="true">↗</span></a>'
+ const replay='<button id="recording" hidden>Watch the Box run</button>'
+ page=replaceOnce(page,replay,'<div class="boxOptions">'+play+replay+'</div>')
+ page=replaceOnce(page,'</head>',`<style>
+ .boxOptions{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;column-gap:16px;margin-top:8px}
+ .boxOptions:has(#recording[hidden]){display:none}
+ .boxOptions #recording,.boxOptions #liveBox{margin:0;font-size:15px;white-space:nowrap;color:var(--blue)}
+ #liveBox{gap:4px;padding:0 10px;border:1px solid currentColor}
+ #liveBox:hover{background:#e5f2ea}
+ #liveBox span{font:18px system-ui}
+ </style></head>`)
+ page=page.replaceAll('Watch the Box run','Watch replay')
+}
+write(out+'/index.html',page)
+write(out+'/.nojekyll','')
+copy('demo/Box.html',out+'/Box.html')
+copy('demo/field-test.html',out+'/drawings.html')
+copy('demo/Pip-in-45.mp4',out+'/Pip.mp4')

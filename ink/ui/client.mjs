@@ -6,11 +6,12 @@ import {cameraInput} from './camera.mjs'
 const $ = id => document.getElementById(id)
 const page = $('page'), ctx = page.getContext('2d')
 const world = $('world'), overlay = world.getContext('2d')
+const judge=window.PIP_JUDGE===true
 const souvenir=window.PIP_RECORD && location.hash==='#box'
 const savedBox=window.PIP_RECORD?.storage==='Box'
 const trial=location.hash.match(/^#try-(\d{2})-(kit|classic)$/)
 const practicePage=trial&&window.REPLAYS?.find(r=>r.id===trial[1]&&r.ink)
-const runs = practicePage?null:souvenir?[window.PIP_RECORD]:window.REPLAYS
+const runs = judge||practicePage?null:souvenir?[window.PIP_RECORD]:window.REPLAYS
 const offline = Array.isArray(runs)
 const paired=offline && !!runs[0]?.original
 const field=paired && runs[0].variant==='studio'
@@ -73,7 +74,6 @@ function chooseKit(on){
   $('kit').title=kit?'Put the ruler and eraser away':'Add a ruler and an eraser'
   show('supplies',kit && drawing)
 }
-$('kit').onclick=()=>{chooseKit(!kit);paint()}
 function toolState() {
   const blank = !draft.lines.length && !draft.image
   $('start').disabled = loading || !connected || blank || !!line
@@ -97,6 +97,11 @@ function ink(points) {
     ctx.fill()
   } else ctx.stroke()
 }
+function previewCourse({w,h,start,goal}) {
+  setupOverlay(w,h)
+  goalFlag(goal,w)
+  drawPip(start[0],start[1],0,0,false,'')
+}
 function paint() {
   const img = draft.image
   resize(img?.naturalWidth || img?.width || 1440, img?.naturalHeight || img?.height || 832)
@@ -113,10 +118,7 @@ function paint() {
   $('surface').className=img?.layout?'scene':img && img!==sample?'photo':''
   show('world',preview)
   if(preview) {
-    const {w,h,start,goal}=img.layout
-    setupOverlay(w,h)
-    goalFlag(goal,w)
-    drawPip(start[0],start[1],0,0,false,'')
+    previewCourse(img.layout)
     headline(img===sample||img.name==='Your drawing'?'Can Pip cross?':img.name, img===sample?'Draw on the page or let Pip try the canyon with just this photo.':img.name==='Your drawing'?'Try the canyon or draw a new route across the page.':'Add a line to change the route, or let Pip try it as is.')
   } else {
     headline('Draw a way out',img?'Pip goes from the leftmost ledge to the rightmost.':'Draw ledges from left to right. Leave small gaps for Pip to jump.')
@@ -198,58 +200,6 @@ function edit() {
   fail('')
   paint()
 }
-page.onpointerdown = e => {
-  if(!drawing || loading || e.button !== 0 || !e.isPrimary || pointer != null) return
-  e.preventDefault()
-  if(cursor) finishStroke()
-  pointer = e.pointerId
-  page.setPointerCapture(pointer)
-  line = [point(e)]
-  paint()
-  ink(line)
-}
-page.onpointermove = e => {
-  if(e.pointerId !== pointer) return
-  const prev = line.length-1
-  const events = e.getCoalescedEvents?.()
-  for(const p of events?.length ? events : [e]) line.push(point(p))
-  ink(line.slice(prev))
-}
-page.onpointerup = e => {
-  if(e.pointerId !== pointer) return
-  line.push(point(e))
-  finishStroke()
-}
-page.onlostpointercapture = e => { if(e.pointerId === pointer) finishStroke() }
-page.onkeydown = e => {
-  if(!drawing || loading || pointer != null) return
-  const direction = {ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key]
-  if(!direction && e.key !== ' ') return
-  e.preventDefault()
-  cursor ||= [page.width*.1,page.height*.65]
-  if(direction) {
-    cursor = direction.map((dir,i) => clamp(cursor[i]+dir*page.width/(e.shiftKey?24:144),i?page.height:page.width))
-    if(line) line.push(cursor)
-  } else if(!e.repeat) {
-    if(line) { const here=cursor; finishStroke(); cursor=here }
-    else line=[cursor]
-  }
-  paint()
-  if(line) ink(line)
-}
-page.onblur = () => { if(cursor) finishStroke() }
-$('undo').onclick = () => {
-  if(!history.length) return
-  line = pointer = cursor = null
-  draft = history.pop()
-  if(previous?.base!==draft.image)previous=null
-  paint()
-}
-$('clear').onclick = () => replace(null)
-const openCamera=cameraInput(api,replace,pip,flag)
-$('sample').onclick = () => {$('examples').showModal();focus($('sampleTitle'))}
-$('cancelSamples').onclick=()=>$('examples').close()
-$('examples').onclose=()=>focus($('sample'))
 function pageOption(pic){
   const button=document.createElement('button')
   const name=document.createElement('span')
@@ -261,32 +211,89 @@ function pageOption(pic){
   button.onclick=()=>{chooseKit(pic.kit);replace(pic);$('examples').close()}
   $('pages').append(button)
 }
-$('upload').onclick = () => $('photo').click()
-$('photo').onchange = async () => {
-  const file = $('photo').files[0]
-  if(!file) return
-  $('photo').value=''
-  const url = URL.createObjectURL(file)
-  loading = true
-  toolState()
-  try {
-    const img=await decode(url)
-    const scale=Math.min(1,1700/Math.max(img.naturalWidth,img.naturalHeight))
-    // Keep only the resized page in undo history, never a full camera image.
-    const base=document.createElement('canvas')
-    base.width=Math.max(1,Math.round(img.naturalWidth*scale))
-    base.height=Math.max(1,Math.round(img.naturalHeight*scale))
-    const c=base.getContext('2d')
-    c.fillStyle='white'
-    c.fillRect(0,0,base.width,base.height)
-    c.drawImage(img,0,0,base.width,base.height)
-    openCamera(base)
+function drawingInputs() {
+  $('photo').disabled=false
+  page.setAttribute('aria-describedby','keyboard')
+  $('kit').onclick=()=>{chooseKit(!kit);paint()}
+  page.onpointerdown = e => {
+    if(!drawing || loading || e.button !== 0 || !e.isPrimary || pointer != null) return
+    e.preventDefault()
+    if(cursor) finishStroke()
+    pointer = e.pointerId
+    page.setPointerCapture(pointer)
+    line = [point(e)]
+    paint()
+    ink(line)
   }
-  catch { fail('Couldn’t open that photo. Try a JPEG or PNG.') }
-  finally {
-    URL.revokeObjectURL(url)
-    loading = false
+  page.onpointermove = e => {
+    if(e.pointerId !== pointer) return
+    const prev = line.length-1
+    const events = e.getCoalescedEvents?.()
+    for(const p of events?.length ? events : [e]) line.push(point(p))
+    ink(line.slice(prev))
+  }
+  page.onpointerup = e => {
+    if(e.pointerId !== pointer) return
+    line.push(point(e))
+    finishStroke()
+  }
+  page.onlostpointercapture = e => { if(e.pointerId === pointer) finishStroke() }
+  page.onkeydown = e => {
+    if(!drawing || loading || pointer != null) return
+    const direction = {ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key]
+    if(!direction && e.key !== ' ') return
+    e.preventDefault()
+    cursor ||= [page.width*.1,page.height*.65]
+    if(direction) {
+      cursor = direction.map((dir,i) => clamp(cursor[i]+dir*page.width/(e.shiftKey?24:144),i?page.height:page.width))
+      if(line) line.push(cursor)
+    } else if(!e.repeat) {
+      if(line) { const here=cursor; finishStroke(); cursor=here }
+      else line=[cursor]
+    }
+    paint()
+    if(line) ink(line)
+  }
+  page.onblur = () => { if(cursor) finishStroke() }
+  $('undo').onclick = () => {
+    if(!history.length) return
+    line = pointer = cursor = null
+    draft = history.pop()
+    if(previous?.base!==draft.image)previous=null
+    paint()
+  }
+  $('clear').onclick = () => replace(null)
+  const openCamera=cameraInput(api,replace,pip,flag)
+  $('sample').onclick = () => {$('examples').showModal();focus($('sampleTitle'))}
+  $('cancelSamples').onclick=()=>$('examples').close()
+  $('examples').onclose=()=>focus($('sample'))
+  $('upload').onclick = () => $('photo').click()
+  $('photo').onchange = async () => {
+    const file = $('photo').files[0]
+    if(!file) return
+    $('photo').value=''
+    const url = URL.createObjectURL(file)
+    loading = true
     toolState()
+    try {
+      const img=await decode(url)
+      const scale=Math.min(1,1700/Math.max(img.naturalWidth,img.naturalHeight))
+      // Keep only the resized page in undo history, never a full camera image.
+      const base=document.createElement('canvas')
+      base.width=Math.max(1,Math.round(img.naturalWidth*scale))
+      base.height=Math.max(1,Math.round(img.naturalHeight*scale))
+      const c=base.getContext('2d')
+      c.fillStyle='white'
+      c.fillRect(0,0,base.width,base.height)
+      c.drawImage(img,0,0,base.width,base.height)
+      openCamera(base)
+    }
+    catch { fail('Couldn’t open that photo. Try a JPEG or PNG.') }
+    finally {
+      URL.revokeObjectURL(url)
+      loading = false
+      toolState()
+    }
   }
 }
 
@@ -553,6 +560,11 @@ function highlight(index) {
   list.children[index]?.classList.add('active')
 }
 function ending() {
+  if(judge && result.stage==='stuck') {
+    const skipped=result.steps.some(s=>s.action==='human'&&!s.accepted)
+    return headline('Pip stopped short',skipped?'The cutout stayed in Box. Pip needed a second pencil.':'Open Notebook to see what Pip tried.')
+  }
+  if(judge && result.stage==='invalid')return headline('Couldn’t open Twin canyons','Try again later or play in local practice.')
   switch(result.stage) {
     case 'solved':
       if(!offline&&result.edit) return headline('Pip made it!','That one red ledge gave Pip a way across.')
@@ -797,7 +809,7 @@ function screen() {
   moves()
   inventory(starter)
   page.tabIndex=-1
-  page.setAttribute('aria-label','Submitted drawing')
+  page.setAttribute('aria-label',judge?'Twin canyons, three ledges with a flag on the right':'Submitted drawing')
   fail('')
 }
 function headline(title,reason='',loading=false) {
@@ -806,7 +818,7 @@ function headline(title,reason='',loading=false) {
   $text('reason',reason)
   show('reason',!!reason)
 }
-async function present(next, token, initial) {
+async function present(next, token, initial, restored=false) {
   if(initial || next.image!==result.image) {
     const img=next.image && await decode(next.image)
     if(token!==generation) return
@@ -821,14 +833,15 @@ async function present(next, token, initial) {
     for(let i=0;i<pale.length;i+=388) if(Math.min(pale[i],pale[i+1],pale[i+2])>218) light++
     $('surface').className=light>pale.length/388*.8 && w/h>1?'scene':'photo'
   }
-  const prior=initial?0:last
+  const prior=restored?Math.max(0,next.frames.length-1):initial?0:last
+  if(judge && initial)show('supplies',false)
   result=next
   track=timeline(result.steps)
   last=offline?track.at(-1)?.until || 0:Math.max(0,result.frames.length-1)
   seek.max=last
   moves()
   show('world',!!result.frames.length)
-  tracking=!offline && result.steps.at(-1)?.action==='list_versions' && !reduced.matches
+  tracking=!restored && !offline && result.steps.at(-1)?.action==='list_versions' && !reduced.matches
   display(Math.min(prior,last))
   if(offline) {
     pause()
@@ -855,7 +868,7 @@ async function present(next, token, initial) {
   else if(step?.command==='extract_object eraser')detail=step.scout?.why||'Pip can climb onto it.'
   else if(step?.action==='extract_object')detail=result.version===2?'The pencil is out of the photo.':'Same photo. Two pencils.'
   if(thinking || last>prior) headline(gap?'Too short!':headingFor(step),detail,!step&&thinking)
-  if(gap && step.action==='list_versions' && !reduced.matches){
+  if(gap && tracking){
     await measure(gap)
     tracking=false
     display(frame)
@@ -863,39 +876,56 @@ async function present(next, token, initial) {
   if(last>prior) await animate(last)
   show('approval',waiting)
   if(waiting) {
-    headline('Bring it back?', 'Pip found the original in '+(box?'Box':'file history')+'. Restore it and he can take a second pencil.')
+    if(judge) headline('Restore the photo?', 'Restoring writes a new version of pencil.jpg in Box so Pip can take a second pencil.')
+    else headline('Bring it back?', 'Pip found the original in '+(box?'Box':'file history')+'. Restore it and he can take a second pencil.')
   } else if(!thinking) {
     ending()
-    $text('edit',result.edit?'Edit original':'Edit drawing')
-    show('proposal',!!result.suggestion)
-    show('end',!result.suggestion)
+    if(!judge) {
+      $text('edit',result.edit?'Edit original':'Edit drawing')
+      show('proposal',!!result.suggestion)
+    }
+    show('end',judge?!!(result.card||result.playable):!result.suggestion)
     show('card',!!result.card)
     show('game',!!result.playable)
-    if(result.stage==='solved')compareDraft()
+    if(!judge && result.stage==='solved')compareDraft()
   }
   if(!thinking && !notebook.open && document.activeElement===document.body) focus($('stage'))
 }
 async function api(url, data) {
-  if(window.pipLocal)return window.pipLocal(url,data)
+  if(judge) {
+    if(!['/mode','/session','/start','/turn'].includes(url))throw Error('Unsupported request')
+  } else if(window.pipLocal)return window.pipLocal(url,data)
   const res=await fetch(url,data?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}:{})
-  if(!res.ok)throw Error((await res.json().catch(()=>({}))).error||'Request failed')
+  if(!res.ok){
+    const message=(await res.json().catch(()=>null))?.error
+    throw Object.assign(Error(message||(judge?'':'Request failed')),{status:res.status})
+  }
   return res.json()
+}
+function boxError({status,message}) {
+  $('mode').classList.remove('online')
+  const title=({401:'Session expired',403:'Session expired',429:'Live run limit reached',503:'Box is unavailable'})[status]
+  headline(title||'Live game paused',status && message || 'Reload to check the last saved move or play in local practice.')
 }
 async function run(initial, approval=null, resume=null, repair=null) {
   if(busy || offline) return
-  if(!initial && result?.stage!=='waiting') return
+  if(!initial && result?.stage!==(approval?'waiting':'thinking')) return
   busy=true
   const token=++generation
   if(initial) {
-    screen()
-    headline(repair?'Adding the ledge':'Reading the drawing','',true)
-  } else {
+    if(judge)show('start',false)
+    else screen()
+    headline(judge?'Saving the sample':repair?'Adding the ledge':'Reading the drawing','',true)
+  } else if(approval) {
     show('approval',false)
     headline(approval==='yes'?'Restoring the photo':'Keeping the cutout','',true)
+  } else {
+    show('resume',false)
+    headline('Pip is thinking','',true)
   }
   try {
-    let next=resume || (repair ? await api('/repair',repair) : initial ? await api('/start',{image:page.toDataURL('image/png'),kit})
-      : await api('/turn',{approval,turn:result.steps.length,run:result.run}))
+    let next=resume || (repair ? await api('/repair',repair) : initial ? await api('/start',judge?{}:{image:page.toDataURL('image/png'),kit})
+      : await api('/turn',{turn:result.steps.length,approval,run:result.run}))
     while(token===generation) {
       await present(next,token,initial)
       initial=false
@@ -904,29 +934,72 @@ async function run(initial, approval=null, resume=null, repair=null) {
       const step=next.steps.at(-1)
       const hold=!step||reduced.matches?0:step.frame===step.end?1450:step.end-step.frame<30?780:0
       const [reply]=await Promise.all([
-        api('/turn',{approval:null,turn:next.steps.length,run:next.run}),
+        api('/turn',{turn:next.steps.length,approval:null,run:next.run}),
         new Promise(resolve=>setTimeout(resolve,hold))
       ])
       next=reply
     }
   } catch(e) {
-    headline('Game interrupted',e.message?.startsWith('This ')?e.message:'Reload to check the last saved move.')
-    show('end',true)
+    if(judge)boxError(e)
+    else headline('Game interrupted',e.message?.startsWith('This ')?e.message:'Reload to check the last saved move.')
+    show('end',!judge)
     show('card',false)
     show('game',false)
     if(!notebook.open) focus($('stage'))
   } finally { busy=false }
 }
-$('start').onclick=()=>run(true)
-$('accept').onclick=()=>{
-  if(result?.suggestion)run(true,null,null,{run:result.run,turn:result.steps.length})
-}
-$('decline').onclick=()=>{edit();focus($('start'))}
 $('yes').onclick=()=>run(false,'yes')
 $('no').onclick=()=>run(false,'no')
-$('edit').onclick=()=>{ edit(); focus($('start')) }
 
+async function liveBox() {
+  // The host chooses this mode before the bundle runs. Never bind the editor
+  // or expose a file picker, even if the session checks fail.
+  screen()
+  for(const id of ['edit','keyboard','examples','camera']) $(id).remove()
+  $('tools').replaceChildren()
+  $('proposal').replaceChildren()
+  show('practiceLink',true)
+  $text('mode','Live Box')
+  $('mode').classList.add('live')
+  headline('Twin canyons','Checking for a saved crossing.',true)
+  try {
+    const course=window.PAGES.find(p=>p.name==='Twin canyons')
+    const image=await decode(course.src)
+    resize(image.naturalWidth,image.naturalHeight)
+    ctx.drawImage(image,0,0)
+    $('surface').className='scene'
+    previewCourse(course.layout)
+    show('world',true)
+    show('supplies',true)
+    const [mode,saved]=await Promise.all([api('/mode'),api('/session')])
+    if(!mode.judge || !mode.studio || mode.storage!=='Box')throw Error('Live Box unavailable')
+    box=true
+    $('mode').classList.add('online')
+    $text('model',mode.model+' · Live Box')
+    if(saved) {
+      await present(saved,++generation,true,true)
+      // Reloading only reads the saved frame. Further writes need a click.
+      if(saved.stage==='thinking') {
+        headline('Twin canyons','Pip’s last move is saved.')
+        show('resume',true)
+        $('resume').onclick=()=>run(false)
+      }
+      return
+    }
+    headline('Twin canyons','Starting stores one sample photo in a Box test account.')
+    show('start',true)
+    $('start').disabled=false
+    $('start').addEventListener('click',()=>run(true),{once:true})
+  } catch(e) { boxError(e) }
+}
 async function live() {
+  drawingInputs()
+  $('start').onclick=()=>run(true)
+  $('accept').onclick=()=>{
+    if(result?.suggestion)run(true,null,null,{run:result.run,turn:result.steps.length})
+  }
+  $('decline').onclick=()=>{edit();focus($('start'))}
+  $('edit').onclick=()=>{ edit(); focus($('start')) }
   edit()
   loading=true
   toolState()
@@ -1087,6 +1160,7 @@ function replay() {
   const requested=Number(location.hash.slice(1))
   choose(Number.isInteger(requested)&&requested>=1&&requested<=runs.length?requested-1:0)
 }
-if(offline) replay()
+if(judge) liveBox()
+else if(offline) replay()
 else live()
 

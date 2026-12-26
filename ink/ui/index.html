@@ -29,12 +29,12 @@
   <div class="pad">
     <div class="paper">
       <div id="surface">
-        <canvas id="page" width="1440" height="832" tabindex="0" aria-label="Draw black lines here" aria-describedby="keyboard"></canvas>
+        <canvas id="page" width="1440" height="832" tabindex="-1" aria-label="Pip’s route"></canvas>
         <canvas id="world" hidden aria-hidden="true"></canvas>
       </div>
     </div>
     <p id="keyboard" hidden>Use the arrow keys to move. Hold Shift to move farther. Press Space to start or end a stroke.</p>
-    <div id="tools" class="row">
+    <div id="tools" class="row" hidden>
       <button id="undo"><svg viewBox="0 0 24 24"><path d="M9 4 3 10l6 6M4 10h10q7 0 7 6t-7 6"/></svg>Undo</button>
       <button id="clear"><svg viewBox="0 0 24 24"><path d="M3 9 14 2l7 10-10 8H8L2 12ZM6 7l8 11M9 20h13"/></svg>Clear</button>
       <button id="sample"><svg viewBox="0 0 24 24"><path d="M3 4v7h7M3.3 11A9 9 0 1 1 6 19"/></svg>Examples</button>
@@ -45,7 +45,7 @@
         <g transform="rotate(13 27 21)" stroke-width="1.7" stroke="#172827"><rect x="18" y="15" width="20" height="13" rx="3" fill="#fa8494"/><path d="M24 15h8v13h-8z" fill="#fff3d8"/></g></svg>
         <span>Extra tools</span>
       </button>
-      <input hidden id="photo" type="file" accept="image/*">
+      <input hidden disabled id="photo" type="file" accept="image/*">
     </div>
     <div id="compare" hidden>
       <span class="old"><i></i><span id="oldMoves"></span></span>
@@ -93,6 +93,7 @@
       <button id="recording" hidden>Watch the Box run</button>
       <p id="error" role="alert"></p>
     </div>
+    <a id="practiceLink" hidden href="https://samicodesit.github.io/pip-out-of-the-box/" rel="noreferrer">Back to local practice</a>
   </div>
 </section>
 </main>

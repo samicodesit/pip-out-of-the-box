@@ -1,0 +1,230 @@
+{
+  "browser": {
+    "versions": [
+      "8ef7bc0720",
+      "1f49fae520",
+      "8ef7bc0720",
+      "1f49fae520"
+    ],
+    "steps": 11,
+    "postCount": 12,
+    "game": "e950decf3f8cd85a4fbf489d0a0784e120f82530d0ae79515b87ef13383ff1d4",
+    "card": "47403260ca6b232b2c8889924a445e29a5251302903497f7be28c6ec0dd2b9be"
+  },
+  "box": {
+    "kit": true,
+    "materials": [
+      "ruler",
+      "pencil",
+      "pencil"
+    ],
+    "playable": {
+      "sha256": "e950decf3f8cd85a4fbf489d0a0784e120f82530d0ae79515b87ef13383ff1d4",
+      "bytes": 1369892
+    },
+    "utc": "2026-12-26T20:02:06.346Z",
+    "extractions": 2,
+    "decisions": 10,
+    "trace": [
+      {
+        "command": "extract_object ruler",
+        "success": true,
+        "source": "Scout 1 / learned action ranking + Matter.js search",
+        "options": [
+          "walk L1",
+          "walk L2",
+          "jump L2",
+          "walk L3",
+          "jump L3",
+          "extract_object",
+          "extract_object ruler",
+          "extract_object eraser",
+          "list_versions",
+          "stop"
+        ],
+        "request": "c2265031bbbaa1e83f5621c65e703d96a80f74cb67aa8c6eadd9cac76fd37747"
+      },
+      {
+        "command": "place_object L2",
+        "success": true,
+        "source": "Scout 1 / learned action ranking + Matter.js search",
+        "options": [
+          "walk L1",
+          "walk L2",
+          "jump L2",
+          "place_object L2",
+          "walk L3",
+          "jump L3",
+          "place_object L3",
+          "extract_object",
+          "list_versions",
+          "stop"
+        ],
+        "request": "bf08cdcb3bd7834a48ec7460989a3ff0c7250fb44da94ddb733088313a5989d7"
+      },
+      {
+        "command": "walk L2",
+        "success": true,
+        "source": "Scout 1 / learned action ranking + Matter.js search",
+        "options": [
+          "walk L1",
+          "walk L2",
+          "jump L2",
+          "walk L3",
+          "jump L3",
+          "push left",
+          "push right",
+          "extract_object",
+          "extract_object eraser",
+          "list_versions",
+          "stop"
+        ],
+        "request": "2b1e092c33e5288a9ac616d7340782cc33238da8abd96240f05d4a114dd52615"
+      },
+      {
+        "command": "extract_object",
+        "success": true,
+        "source": "Scout 1 / learned action ranking + Matter.js search",
+        "options": [
+          "walk L2",
+          "walk L3",
+          "jump L3",
+          "push left",
+          "push right",
+          "extract_object",
+          "extract_object eraser",
+          "list_versions",
+          "stop"
+        ],
+        "request": "2d33170cb58f481e0c1839b4d7bb84d50780288f9b8449b9b250b066dfac0231"
+      },
+      {
+        "command": "list_versions",
+        "success": true,
+        "source": "Scout 1 / learned action ranking + Matter.js search",
+        "options": [
+          "walk L2",
+          "walk L3",
+          "jump L3",
+          "place_object L3",
+          "push left",
+          "push right",
+          "list_versions",
+          "stop"
+        ],
+        "request": "c3d1cb4e3389417c9df63740d9b73b8f1642cbae7ac753d6429389329d13b709"
+      },
+      {
+        "command": "ask_restore",
+        "success": true,
+        "source": "Scout 1 / learned action ranking + Matter.js search",
+        "options": [
+          "walk L2",
+          "walk L3",
+          "jump L3",
+          "place_object L3",
+          "push left",
+          "push right",
+          "ask_restore",
+          "stop"
+        ],
+        "request": "021fbe1daee9fc09edafc6704c783e5da85b53a3f8370d0d3868a357add8f101"
+      },
+      {
+        "command": "human",
+        "success": true,
+        "source": "player"
+      },
+      {
+        "command": "extract_object",
+        "success": true,
+        "source": "Scout 1 / learned action ranking + Matter.js search",
+        "options": [
+          "walk L2",
+          "walk L3",
+          "jump L3",
+          "place_object L3",
+          "push left",
+          "push right",
+          "extract_object",
+          "stop"
+        ],
+        "request": "867afbc8b75cec36084d4765ab3935c69ef5622b94e1cc47eb234c7065daef7e"
+      },
+      {
+        "command": "tape_objects",
+        "success": true,
+        "source": "Scout 1 / learned action ranking + Matter.js search",
+        "options": [
+          "walk L2",
+          "walk L3",
+          "jump L3",
+          "push left",
+          "push right",
+          "tape_objects",
+          "list_versions",
+          "stop"
+        ],
+        "request": "d2b9987c737152c645fccc098aa193e7d2147a7cd297e242416c87b554f27a63"
+      },
+      {
+        "command": "place_object L3",
+        "success": true,
+        "source": "Scout 1 / learned action ranking + Matter.js search",
+        "options": [
+          "walk L2",
+          "walk L3",
+          "jump L3",
+          "place_object L3",
+          "push left",
+          "push right",
+          "list_versions",
+          "stop"
+        ],
+        "request": "17afa93025527643bab614e9f90331f3896fcfc51b3a8af861e1e60895760ed4"
+      },
+      {
+        "command": "walk L3",
+        "success": true,
+        "source": "Scout 1 / learned action ranking + Matter.js search",
+        "options": [
+          "walk L2",
+          "walk L3",
+          "jump L3",
+          "push left",
+          "push right",
+          "extract_object eraser",
+          "list_versions",
+          "stop"
+        ],
+        "request": "772cf749041e5a5350681a79aa45bf8b0f8cee628b28ab28bee7f61c20d68de6"
+      }
+    ],
+    "oneFile": true,
+    "versions": [
+      {
+        "version": 1,
+        "bytes": 242753,
+        "sha256": "ca6c24f0b575dd02695918272a808d049bb4398b1384656ff0fabdcb47560713"
+      },
+      {
+        "version": 2,
+        "bytes": 61681,
+        "sha256": "af8851ae61b35dfc0df180ad804b0cd76b635f112fb19a634f74bea66bea88e0"
+      },
+      {
+        "version": 3,
+        "bytes": 242753,
+        "sha256": "ca6c24f0b575dd02695918272a808d049bb4398b1384656ff0fabdcb47560713"
+      },
+      {
+        "version": 4,
+        "bytes": 61681,
+        "sha256": "af8851ae61b35dfc0df180ad804b0cd76b635f112fb19a634f74bea66bea88e0"
+      }
+    ],
+    "sameFolder": true,
+    "pdfBytes": 10584,
+    "pdfSha256": "47403260ca6b232b2c8889924a445e29a5251302903497f7be28c6ec0dd2b9be"
+  }
+}

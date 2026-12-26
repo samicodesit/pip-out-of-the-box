@@ -24,6 +24,7 @@ h1{font-size:clamp(30px,3vw,44px)}
 h2{font-size:clamp(28px,2.7vw,39px);text-wrap:balance}
 .links{gap:24px}
 #mode{font-size:14px;color:#425b57}
+#practiceLink{display:flex;grid-column:1/-1;margin-top:8px;color:var(--blue);text-underline-offset:4px;font-size:15px}
 #mode.online:before{content:'';display:inline-block;margin:0 9px 1px 0;border-radius:100%;width:8px;height:8px;background:#19856e;box-shadow:0 0 0 3px #19856e22}
 #notes{border:1.5px solid #17282750;padding:0 14px;background:#fffaf0a6}
 #book{background:var(--warm);box-shadow:0 22px 35px -22px #40362755,1px 5px 0 -2px #fffef2,2px 6px 1px -2px #937f6266,-3px 8px 0 -3px #eee7d6,0 1px 4px #654f3a30;padding:clamp(10px,1.3vw,18px);background-image:url(NOISE);display:grid;grid-template-columns:minmax(0,2.55fr) minmax(290px,1fr);gap:clamp(22px,3vw,46px)}
@@ -166,6 +167,8 @@ button.primary:enabled:active{transform:translateY(3px);box-shadow:0 1px var(--i
   p{font-size:15px}
   #picker canvas{height:28px}
   #mode.online:before{display:none}
+  header:has(#mode.live){position:relative;padding-bottom:11px}
+  #mode.live{position:absolute;bottom:7px;left:43px}
   .primary{font-size:17px}
 }
 @media(max-width:380px){
@@ -173,6 +176,7 @@ button.primary:enabled:active{transform:translateY(3px);box-shadow:0 1px var(--i
   .links{gap:5px}
   #notes{border:none;padding:0 3px}
   .brand{gap:2px}
+  #mode.live{left:33px}
   .logo{width:29px}
   h1{font-size:20px}
   .margin{padding-inline:3px}

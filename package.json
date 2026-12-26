@@ -5,7 +5,7 @@
   "scripts": {
     "build": "node ink/pack.mjs",
     "start": "node ink/showcase.mjs",
-    "test": "node --test ink/one-line.test.mjs ink/availability.test.mjs ink/kit.test.mjs ink/repair.test.mjs ink/scout.test.mjs ink/sight.test.mjs ink/paper.test.mjs ink/portable/build.test.mjs ink/gift.test.mjs ink/downhill.test.mjs canyon/storage.test.mjs"
+    "test": "node --test ink/judge.test.mjs ink/one-line.test.mjs ink/availability.test.mjs ink/kit.test.mjs ink/repair.test.mjs ink/scout.test.mjs ink/sight.test.mjs ink/paper.test.mjs ink/portable/build.test.mjs ink/gift.test.mjs ink/downhill.test.mjs canyon/storage.test.mjs"
   },
   "keywords": [],
   "author": "",

@@ -87,9 +87,10 @@ def run(url):
    assert not errors,errors
    print(w,'all checks passed',flush=True)
    b.close()
-if len(sys.argv)>1:run(sys.argv[1])
+if len(sys.argv)>1 and sys.argv[1]!='--preview-live':run(sys.argv[1])
 else:
- with http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Quiet,directory='docs')) as s:
+ directory='.state/live-test/site' if '--preview-live' in sys.argv else 'docs'
+ with http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Quiet,directory=directory)) as s:
   threading.Thread(target=s.serve_forever,daemon=True).start()
   try:run('http://127.0.0.1:%s/'%s.server_port)
   finally:s.shutdown()

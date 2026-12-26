@@ -29,6 +29,7 @@ for(const [name,path,kit=false] of [
  ['The chasm','M28 250 H199 M522 250 H690',true]
 ]){
  const png=path===null?file('proof/first-look/drawing.png'):await render(path)
+ if(name==='Twin canyons') {mkdirSync('dist',{recursive:true});write('dist/twin.png',png)}
  const {start,goal,w,h}=await perceive(png)
  pages.push({name,kit,classicOnly:path===courses.hill,src:'data:image/png;base64,'+png.toString('base64'),layout:{start,goal,w,h}})
 }
@@ -79,7 +80,7 @@ if(existsSync(source)){
  const game=standalone.replace(marker+'null;',()=>marker+raw+';')
  write('../demo/studio.html',game)
 }
-await build({entryPoints:['showcase.mjs'],bundle:true,format:'esm',platform:'node',external:['sharp'],define:{'import.meta.main':'false'},target:'node24',banner:{js:"import {createRequire as makeRequire} from 'node:module'; const require=makeRequire(import.meta.url)"},outfile:'dist/showcase.bundle.mjs'})
+for(const entry of ['showcase','live'])await build({entryPoints:[entry+'.mjs'],bundle:true,format:'esm',platform:'node',external:['sharp'],define:{'import.meta.main':'false'},target:'node24',banner:{js:"import {createRequire as makeRequire} from 'node:module'; const require=makeRequire(import.meta.url)"},outfile:'dist/'+entry+'.bundle.mjs'})
 // Rebuild the offline handoff from the downloaded bytes and the Sprite's audit.
 // This page is separate from the playable file. It has no Box connection.
 if(existsSync('proof/one-line/changed.html')){
